@@ -70,10 +70,11 @@ $release = [ordered]@{
 }
 $release | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $modRoot 'RELEASE-MANIFEST.json') -Encoding utf8
 
-$hashRows = Get-ChildItem -LiteralPath $modRoot -Recurse -File | Sort-Object FullName | ForEach-Object {
+$hashRows = Get-ChildItem -LiteralPath $modRoot -Recurse -File | Where-Object {$_.Name -ne 'SHA256SUMS.txt'} | Sort-Object FullName | ForEach-Object {
     $relative = $_.FullName.Substring($modRoot.Length + 1).Replace('\','/')
     (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash + '  ' + $relative
 }
 $hashRows | Set-Content -LiteralPath (Join-Path $modRoot 'SHA256SUMS.txt') -Encoding ascii
 
 Write-Output "Workshop upload folder: $modRoot"
+

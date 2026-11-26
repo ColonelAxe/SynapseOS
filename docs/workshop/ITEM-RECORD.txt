@@ -1,5 +1,13 @@
-Workshop item ID: NOT CREATED
-Workshop URL: NOT CREATED
-Requested visibility: PRIVATE
-Build prepared: 0.12.0-beta.3 candidate (cTab-free PBO; Arma acceptance pending)
-Dependency target: Arma 3 + CBA_A3; ACE optional; no cTab
+Workshop item ID: 3841083569
+Workshop URL: https://steamcommunity.com/sharedfiles/filedetails/?id=3841083569
+Title: SynapseOS | ATLAS Tactical Platform [Closed Beta]
+Owner shown on Workshop: Axe (colonelaxe)
+Last successful upload in local Steam log: 2026-11-19 20:57:53
+Later attempts through 2026-11-19 21:22:21: Access Denied
+Page checked: 2026-11-26; updated date still 19 Nov @ 8:57pm; Content Review tag present. Cause of denied updates not established.
+Current upload folder: dist/workshop/SynapseOS
+Current prepared source: 82597ee90b4cef2babb149db06f394fdb47d9057
+Current package dependency target: Arma 3 + CBA_A3; ACE optional; no cTab
+Published description still lists cTab as required and Operations as available; correct after a successful update.
+Client visual and multiplayer acceptance: pending
+
