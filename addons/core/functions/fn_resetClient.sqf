@@ -1,5 +1,6 @@
 // Clear side-specific/session data before any new-side UI can be opened.
 if (!hasInterface) exitWith {};
+{private _d=findDisplay _x;if (!isNull _d) then {_d closeDisplay 2}} forEach [87005,87004];
 ATLAS_revokingSession=!isNull findDisplay 87000;
 if (!isNull findDisplay 87000) then {["POWER"] call SICS_fnc_toggleDevice};
 if (missionNamespace getVariable ["SICS_quickActive",false]) then {[] call SICS_fnc_quickView};

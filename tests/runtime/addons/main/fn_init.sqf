@@ -42,7 +42,7 @@ if (!hasInterface || {is3DEN}) exitWith {};
     {
         private _check=[] execVM ("\x\sics_test\addons\main\"+_x);
         waitUntil {sleep 0.2;scriptDone _check};
-    } forEach ["operations-check.sqf","beta-check.sqf","smoke.sqf","media-check.sqf","drone-check.sqf","hatchet-check.sqf","ui-audit.sqf"];
+    } forEach ["operations-check.sqf","beta-check.sqf","smoke.sqf","media-check.sqf","drone-check.sqf","hatchet-check.sqf","toc-ui-check.sqf","ui-audit.sqf"];
     private _large=[1.15] execVM "\x\sics_test\addons\main\ui-audit.sqf";
     waitUntil {sleep 0.2;scriptDone _large};
     diag_log "ATLAS_COMBINED_TEST COMPLETE";

@@ -4,7 +4,7 @@ private _d=findDisplay 87005;
 if (_action=="OPEN") exitWith {
     if (!isNull _d || {isNull _screen} || {!alive _screen}) exitWith {};
     private _master=_screen getVariable ["ATLAS_tocMaster",objNull];
-    if (side group player!=(_screen getVariable ["ATLAS_briefSide",sideUnknown]) || {player distance _screen>5 && {isNull _master || {player distance _master>5}}}) exitWith {};
+    if (side group player!=(_screen getVariable ["ATLAS_briefSide",sideUnknown]) || {player distance _screen>5 && {isNull _master || {!alive _master} || {player distance _master>5}}}) exitWith {};
     private _parent=findDisplay 87004;
     if (isNull _parent) then {if !(createDialog "ATLAS_TOCMap") exitWith {}} else {_parent createDisplay "ATLAS_TOCMap"};
     _d=findDisplay 87005;if (isNull _d) exitWith {};
@@ -29,9 +29,17 @@ if (_action in ["IN","OUT","HOME"]) exitWith {
 };
 if (_action=="LIVE") exitWith {private _live=!(_d getVariable ["ATLAS_live",true]);_d setVariable ["ATLAS_live",_live];(_d displayCtrl 5) ctrlSetText (["Live sync: OFF","Live sync: ON"] select _live)};
 if (diag_tickTime<(_d getVariable ["ATLAS_ready",1e12])) exitWith {};
+if (_centre findIf {_x<0 || {_x>worldSize}}>=0) exitWith {(_d displayCtrl 3) ctrlSetText "OUTSIDE TERRAIN / pan back into the area or choose My position"};
 private _view=[_centre,_scale];
 private _last=_d getVariable ["ATLAS_sent",[[1e9,1e9],-1]];
 if (_action=="SEND" || {_d getVariable ["ATLAS_live",true] && {(_centre distance2D (_last select 0))>1 || {abs (_scale-(_last select 1))>0.00001}}}) then {
-    [player,_screen,_centre,_scale] remoteExecCall ["SICS_fnc_tocMapServer",2];_d setVariable ["ATLAS_sent",_view];
+    [player,_screen,_centre,_scale] remoteExecCall ["SICS_fnc_tocMapServer",2];_d setVariable ["ATLAS_sent",_view];_d setVariable ["ATLAS_pendingSince",diag_tickTime];
 };
-(_d displayCtrl 3) ctrlSetText format ["GRID %1  |  drag to pan / wheel to zoom  |  live friendly picture",mapGridPosition _centre];
+private _shared=_screen getVariable ["ATLAS_tocMapView",[]];
+private _confirmed=count _shared==2 && {_centre distance2D (_shared select 0)<2} && {abs (_scale-(_shared select 1))<0.00002};
+private _status=if (_confirmed) then {"SHARED / server confirmed"} else {
+    if !(_d getVariable ["ATLAS_live",true]) then {"LOCAL PREVIEW / Share view to publish"} else {
+        if (diag_tickTime-(_d getVariable ["ATLAS_pendingSince",diag_tickTime])>3) then {"NOT CONFIRMED / Share view to retry"} else {"SENDING VIEW..."}
+    }
+};
+(_d displayCtrl 3) ctrlSetText format ["GRID %1  |  %2",mapGridPosition _centre,_status];

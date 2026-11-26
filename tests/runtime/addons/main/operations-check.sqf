@@ -10,8 +10,11 @@ private _oldCommand=player getVariable ["ATLAS_commander",false];player setVaria
 private _home=getPosATL player;
 private _send={params ["_action","_payload"];[player,"OPS_"+_action,_payload,SICS_terminal] remoteExecCall ["SICS_fnc_server",2];sleep 0.65};
 private _find={params ["_kind","_title"];private _found=(values ATLAS_clientOperations) select {(_x select 2)==_kind && {_x select 3==_title}};_found param [0,[]]};
+["operations_parked",!("OPERATIONS" in SYNAPSE_apps)] call _log;
+// Test-only registration exercises retained backend UI while the production app stays parked.
+["OPERATIONS","Operations test","\x\sics\addons\core\ui\operations_glyph_ca.paa",{[] call SICS_fnc_operations}] call SICS_fnc_registerApp;
 ["OPERATIONS"] call SICS_fnc_launchApp;
-["app_registered","OPERATIONS" in SYNAPSE_apps] call _log;
+["test_app_registered","OPERATIONS" in SYNAPSE_apps] call _log;
 ["map_workspace",!isNull(findDisplay 87000 displayCtrl 2601)] call _log;
 ["eden_module",isClass(configFile >> "CfgVehicles" >> "ATLAS_ModuleSettings")] call _log;
 ["eden_commander_attribute",isClass(configFile >> "Cfg3DEN" >> "Object" >> "AttributeCategories" >> "ATLAS_Attributes")] call _log;
@@ -148,3 +151,5 @@ profileNamespace setVariable ["ATLAS_workspaces",_oldPresets];saveProfileNamespa
 [_oldPolicy] call SICS_fnc_configureMission;player setVariable ["ATLAS_commander",if (_hadCommand) then {_oldCommand} else {nil},true];
 {[_x,_prefs select _forEachIndex] call SICS_fnc_preferences} forEach ["voice","banners","text","trails","labels"];
 diag_log "ATLAS_OPS_TEST COMPLETE";
+
+SYNAPSE_apps deleteAt 'OPERATIONS';

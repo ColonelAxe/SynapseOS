@@ -1,3 +1,5 @@
+// Runtime is disabled in Eden; mission preview starts a fresh runtime.
+if (is3DEN) exitWith {};
 if (isServer) then {
     ATLAS_operations=createHashMap;ATLAS_operationsSequence=0;ATLAS_operationsVersion=0;
     ATLAS_operationsRate=createHashMap;ATLAS_operationsSignatures=createHashMap;

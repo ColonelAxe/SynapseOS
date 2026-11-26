@@ -1,5 +1,5 @@
 params ["_kind","_description",["_target",""],["_recordId",-1]];
-if (!hasInterface || {isNull player} || {!([player,missionNamespace getVariable ["SICS_terminal",objNull]] call SICS_fnc_access)}) exitWith {};
+if (!hasInterface || {is3DEN} || {isNull player} || {!([player,missionNamespace getVariable ["SICS_terminal",objNull]] call SICS_fnc_access)}) exitWith {};
 private _bucket=switch (_kind) do {case "MESSAGE":{"MESSAGES"};case "CHANNEL":{"MESSAGES"};case "INFO":{""};case "OPERATION":{""};case "ORDER":{"C2"};case "ORDER_UPDATE":{"C2"};case "ACK":{"C2"};default {"REPORTS"}};
 if (isNil "SICS_unread") then {SICS_unread=createHashMap};
 private _reading=!isNull findDisplay 87000 && {missionNamespace getVariable ["SICS_osApp","HOME"]=="ATLAS"} && {missionNamespace getVariable ["SICS_tab",""]==_bucket} && {_kind!="MESSAGE" || {_target==missionNamespace getVariable ["SICS_chatTarget",""]}};
@@ -22,12 +22,12 @@ SICS_lastNotificationSoundQueued=_sound;
 if !(missionNamespace getVariable ["SICS_notificationAudioActive",false]) then {
     SICS_notificationAudioActive=true;
     [] spawn {
-        while {SICS_notificationAudioQueue isNotEqualTo []} do {
+        while {!is3DEN && {!isNull player} && {SICS_notificationAudioQueue isNotEqualTo []}} do {
             private _sound=SICS_notificationAudioQueue deleteAt 0;
-            if (missionNamespace getVariable ["ATLAS_voiceEnabled",true]) then {playSound _sound;SICS_lastNotificationSoundPlayed=_sound};
+            if (!is3DEN && {missionNamespace getVariable ["ATLAS_voiceEnabled",true]}) then {playSound _sound;SICS_lastNotificationSoundPlayed=_sound};
             sleep 2.7;
         };
-        SICS_notificationAudioActive=false;
+        if (is3DEN || {isNull player}) then {SICS_notificationAudioQueue=[]}; SICS_notificationAudioActive=false;
     };
 };
 disableSerialization;

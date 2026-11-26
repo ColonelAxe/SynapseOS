@@ -38,7 +38,7 @@ SICS_notificationHistory=[["REPORT","Expired record",diag_tickTime,"",999999,fal
 ["trails",false] call SICS_fnc_preferences;["labels",false] call SICS_fnc_preferences;
 ["declutter_preferences",!ATLAS_showTrails && {!ATLAS_showTrackLabels}] call _log;
 private _diag=[] call SICS_fnc_diagnostics;
-["diagnostics_version",_diag find "0.12.0-beta.2">=0] call _log;
+["diagnostics_version",_diag find getText (configFile >> "CfgPatches" >> "sics_core" >> "versionStr")>=0] call _log;
 ["diagnostics_omit_uid",getPlayerUID player=="" || {_diag find getPlayerUID player<0}] call _log;
 ["CAMERA"] call SICS_fnc_launchApp;sleep 0.2;[] call SICS_fnc_cameraSnap;sleep 0.05;[] call SICS_fnc_osHome;sleep 0.6;
 ["capture_cancelled",!(missionNamespace getVariable ["ATLAS_captureBusy",false]) && {isNull ATLAS_photoCamera} && {isNil "ATLAS_captureEH"}] call _log;

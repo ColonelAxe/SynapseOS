@@ -3,7 +3,7 @@ private _entries=[];
 private _tracks=missionNamespace getVariable ["ATLAS_networkTracks",createHashMap];
 {
     private _object=objectFromNetId _x;
-    if (!isNull _object && {alive _object}) then {
+    if (!isNull _object && {alive _object} && {private _c=if (_object isKindOf "Man") then {_object} else {effectiveCommander _object};!isNull _c && {side group _c==side group player}}) then {
         private _commander=if (_object isKindOf "Man") then {_object} else {effectiveCommander _object};
         private _callsign=if (isNull _commander) then {groupId group _object} else {groupId group _commander};
         private _name=if (_object isKindOf "Man") then {name _object} else {getText (configOf _object >> "displayName")};

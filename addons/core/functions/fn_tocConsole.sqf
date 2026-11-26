@@ -36,7 +36,7 @@ if (_action=="OPEN") exitWith {
         private _id = 9100 + _slot * 10;
         ["SICS_Text",_id,      [0.05,_y,0.30,0.062]] call _create;
         private _map = ["SICS_Button",_id+1,[0.36,_y,0.09,0.062],"Map"] call _create;
-        _map ctrlSetTooltip "Open live monitor map controls"; _map setVariable ["ATLAS_controlScreen",_screen]; _map ctrlAddEventHandler ["ButtonClick",{["OPEN",(_this select 0) getVariable ["ATLAS_controlScreen",objNull]] call SICS_fnc_tocMap}]; private _standby = ["SICS_Button",_id+2,[0.455,_y,0.105,0.062],"Standby"] call _create;
+        _map ctrlSetTooltip "Open live monitor map controls"; _map setVariable ["ATLAS_controlScreen",_screen]; _map ctrlAddEventHandler ["ButtonClick",{private _screen=(_this select 0) getVariable ["ATLAS_controlScreen",objNull];[player,_screen,objNull,"MAP"] remoteExecCall ["SICS_fnc_tocSelect",2];["OPEN",_screen] call SICS_fnc_tocMap}]; private _standby = ["SICS_Button",_id+2,[0.455,_y,0.105,0.062],"Standby"] call _create;
         ["SICS_Combo",_id+3,[0.57,_y,0.30,0.062]] call _create;
         private _isr = ["SICS_Button",_id+4,[0.875,_y,0.075,0.062],"Set"] call _create;
         {
@@ -60,7 +60,7 @@ if (_action=="OPEN") exitWith {
                 };
                 [player,_screen,_source,_mode] remoteExecCall ["SICS_fnc_tocSelect",2];
             }];
-        } forEach [[_map,"MAP"],[_standby,"STANDBY"],[_isr,"ISR"]];
+        } forEach [[_standby,"STANDBY"],[_isr,"ISR"]];
     } forEach _slots;
     ["UPDATE"] call SICS_fnc_tocConsole;
 };

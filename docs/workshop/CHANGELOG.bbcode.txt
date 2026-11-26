@@ -1,6 +1,5 @@
-[h2]Live TOC maps and aircraft-style U display — beta update[/h2]
-Interactive SynapseOS map controller: drag, zoom, recenter, live sync and manual sharing.
-Per-monitor live friendly map with saved shared viewport and 2048x2048 styled display texture.
-Mounted U overlay restyled as an MFD; ownship follow updated every frame.
-Aircraft range rings, distance labels, heading ticks and heading vector.
-CBA_A3 required; ACE optional. Backend validation passed; client UI/PiP and multiplayer viewing await owner testing.
+[h2]Eden silence and release hardening[/h2]
+Disabled SynapseOS mission runtime, notification banners and notification audio in Eden.
+Improved shared TOC map status and preview feedback, interaction handling and access cleanup.
+Tightened side checks for unit rosters and TOC camera rendering.
+33 dedicated backend tests passed. Editor silence and remaining client visual/multiplayer acceptance await owner testing.
