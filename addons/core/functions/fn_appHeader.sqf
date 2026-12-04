@@ -14,8 +14,10 @@ private _iw=_h*(SICS_viewport select 3)/pixelH*pixelW/(SICS_viewport select 2);
 private _app=missionNamespace getVariable ["SICS_osApp","HOME"];
 private _atlas=_app=="ATLAS";
 (_d displayCtrl 6) ctrlSetText (["\x\sics\addons\core\ui\synapse_logo_ca.paa","\x\sics\addons\core\ui\atlas_app_ca.paa"] select _atlas);
-(_d displayCtrl 2) ctrlSetText (switch (_app) do {case "ATLAS":{"ATLAS"};case "HOME":{"SynapseOS"};case "CAMERA":{"SynapseOS / Camera"};case "SETTINGS":{"SynapseOS / Settings"};case "NOTIFICATIONS":{"SynapseOS / Notifications"};case "OPERATIONS":{"ATLAS / Operations"};default {"SynapseOS"}});
+(_d displayCtrl 2) ctrlSetText (switch (_app) do {case "ATLAS":{"ATLAS"};case "HOME":{"SynapseOS"};case "TOC_MANAGER":{"SynapseOS / TOC Manager"};case "CAMERA":{"SynapseOS / Camera"};case "SETTINGS":{"SynapseOS / Settings"};case "NOTIFICATIONS":{"SynapseOS / Notifications"};case "OPERATIONS":{"ATLAS / Operations"};default {"SynapseOS"}});
 (_d displayCtrl 7) ctrlShow !_desktop;
 (_d displayCtrl 5) ctrlSetText SICS_deviceMode;
 [_d] call SICS_fnc_fitText;
 [] call SICS_fnc_frameButtons;
+
+if (SICS_deviceMode=="PHONE") then {[] call SICS_fnc_phoneShell};

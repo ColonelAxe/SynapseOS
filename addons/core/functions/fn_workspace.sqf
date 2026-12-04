@@ -7,7 +7,7 @@ ATLAS_workspaceName=_name;
 if (_action=="DELETE") exitWith {_presets deleteAt _name;profileNamespace setVariable ["ATLAS_workspaces",_presets];saveProfileNamespace;true};
 if (_action=="SAVE") exitWith {
     if (count _presets>=20 && {!(_name in _presets)}) exitWith {hint "Maximum 20 saved workspaces.";false};
-    private _map=findDisplay 87000 displayCtrl 2601;private _r=ctrlPosition _map;
+    private _map=findDisplay 87000 displayCtrl ([40,2601] select (missionNamespace getVariable ["SICS_osApp",""]=="OPERATIONS"));if (isNull _map) exitWith {hint "Open a map before saving a layout.";false};private _r=ctrlPosition _map;
     private _entry=[worldName,[] call SICS_fnc_preferences,missionNamespace getVariable ["SICS_preferredDevice","TABLET"],ctrlMapScale _map,_map ctrlMapScreenToWorld [(_r select 0)+(_r select 2)/2,(_r select 1)+(_r select 3)/2],+ATLAS_opsLayers];
     _presets set [_name,_entry];profileNamespace setVariable ["ATLAS_workspaces",_presets];saveProfileNamespace;hint "Workspace saved locally.";true
 };
@@ -26,6 +26,6 @@ private _device=_entry select 2;if (_device in ([player,SICS_terminal] call SICS
 ATLAS_opsLayers=+(_entry select 5);
 {[_x] call SICS_fnc_contactApply} forEach SICS_localRecords;
 if (_entry select 0==worldName) then {ATLAS_operationsMap=[_entry select 3,_entry select 4]};
-if (!(SICS_deviceMode in ["VEHICLE","AVIATION","WORKSTATION"]) && {_device in ([player,SICS_terminal] call SICS_fnc_devices)}) then {[_device] call SICS_fnc_deviceLayout} else {[] call SICS_fnc_operations};
+if (!(SICS_deviceMode in ["VEHICLE","AVIATION","WORKSTATION"]) && {_device in ([player,SICS_terminal] call SICS_fnc_devices)}) then {[_device] call SICS_fnc_deviceLayout} else {if (missionNamespace getVariable ["SICS_osApp",""]=="OPERATIONS") then {[] call SICS_fnc_operations}};
 hint "Workspace applied. Mission permissions are unchanged.";
 true

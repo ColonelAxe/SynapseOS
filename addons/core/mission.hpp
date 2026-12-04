@@ -1,9 +1,37 @@
+class CfgEditorCategories {class ATLAS_Equipment {displayName="SynapseOS";};};
+class CfgEditorSubcategories {class ATLAS_TOCEquipment {displayName="TOC Screens & Projection";}; class ATLAS_TOCComputers {displayName="TOC Workstations";}; class ATLAS_Cameras {displayName="IP Cameras";};};
 class CfgFactionClasses {class ATLAS_Modules {displayName="SynapseOS / Command Element Setup";priority=2;side=7;};};
 class CfgVehicles {
+    class House_F;
+    #include "toc_objects.hpp"
     class Logic;
     class Module_F: Logic {
         class AttributesBase {class Default;class Edit;class Checkbox;class Combo;};
         class ModuleDescription {};
+    };
+    class ATLAS_ModuleProjection: Module_F {
+        scope=2;scopeCurator=0;displayName="TOC / Projection Link";category="ATLAS_Modules";
+        function="SICS_fnc_moduleProjection";functionPriority=5;isGlobal=0;isTriggerActivated=0;
+        class Attributes: AttributesBase {
+            class roomSide: Edit {property="ATLAS_projectionSide";displayName="Side: 0 east / 1 west / 2 independent / 3 civilian";typeName="NUMBER";defaultValue="1";expression="_this setVariable ['roomSide',_value]";};
+            class textureSelection: Edit {property="ATLAS_projectionSelection";displayName="Surface texture selection (SynapseOS equipment = 0)";typeName="NUMBER";defaultValue="0";expression="_this setVariable ['textureSelection',_value]";};
+        };
+        class ModuleDescription {description="Sync one SynapseOS Projector and up to four display/projection surfaces. The projector becomes the room control station. In-game use ATLAS / TOC Displays at the projector to choose maps, cameras or standby for each surface. Projection is a UI texture workflow; no physical light beam is simulated.";};
+    };
+    class ATLAS_ModuleTOCRoom: ATLAS_ModuleProjection {
+        displayName="TOC / Synced Equipment Setup";function="SICS_fnc_moduleTOCRoom";
+        class ModuleDescription {description="Sync one SynapseOS Command Workstation and up to four display surfaces. This builds a room without object variable names. Configure its side and screen selection here, then open the TOC Manager app or interact with the workstation to control each screen independently.";};
+    };
+    class ATLAS_ModuleIPCamera: Module_F {
+        scope=2;scopeCurator=0;displayName="ISR / IP Camera";category="ATLAS_Modules";
+        function="SICS_fnc_moduleIPCamera";functionPriority=4;isGlobal=0;isTriggerActivated=0;
+        class Attributes: AttributesBase {
+            class cameraName: Edit {property="ATLAS_ipName";displayName="Camera name";typeName="STRING";defaultValue="'IP Camera'";expression="_this setVariable ['cameraName',_value]";};
+            class cameraSide: Edit {property="ATLAS_ipSide";displayName="Side: 0 east / 1 west / 2 independent / 3 civilian";typeName="NUMBER";defaultValue="1";expression="_this setVariable ['cameraSide',_value]";};
+            class cameraFov: Edit {property="ATLAS_ipFov";displayName="Field of view (0.1 narrow – 1.5 wide)";typeName="NUMBER";defaultValue="0.72";expression="_this setVariable ['cameraFov',_value]";};
+            class cameraHeight: Edit {property="ATLAS_ipHeight";displayName="Lens height above object origin (metres)";typeName="NUMBER";defaultValue="0.12";expression="_this setVariable ['cameraHeight',_value]";};
+        };
+        class ModuleDescription {description="Sync a prop to use as a fixed IP camera, or leave unsynced to put the camera at the module position. Object direction controls the lens. Friendly ISR lists and TOC source menus discover it automatically. This is an in-mission camera, not an external network connection.";};
     };
     class ATLAS_ModuleTOC: Module_F {
         scope=2;scopeCurator=0;displayName="TOC / Synced Displays";category="ATLAS_Modules";
@@ -47,6 +75,7 @@ class CfgVehicles {
             class portable: tablet {property="ATLAS_portable";displayName="[DEVICES] Allow portable GPS";expression="_this setVariable ['portable',_value,true]";};
             class vehicles: tablet {property="ATLAS_vehicles";displayName="[DEVICES] Allow mounted consoles";expression="_this setVariable ['vehicles',_value,true]";};
             class camera: tablet {property="ATLAS_camera";displayName="[SENSORS] Allow Camera app";expression="_this setVariable ['camera',_value,true]";};
+            class ipCamera: tablet {property="ATLAS_ipCamera";displayName="[SENSORS] Allow fixed IP cameras";expression="_this setVariable ['ipCamera',_value,true]";};
             class drone: tablet {property="ATLAS_drone";displayName="[SENSORS] Allow UAV links / control";expression="_this setVariable ['drone',_value,true]";};
             class helmet: tablet {property="ATLAS_helmet";displayName="[SENSORS] Allow helmet cameras";expression="_this setVariable ['helmet',_value,true]";};
             class tracking: tablet {property="ATLAS_tracking";displayName="[SENSORS] Allow ATLAS Blue Force Tracking";expression="_this setVariable ['tracking',_value,true]";};
@@ -64,6 +93,8 @@ class Cfg3DEN {
     class Object {class AttributeCategories {class ATLAS_Attributes {
         displayName="SynapseOS / Command Element Setup";collapsed=1;
         class Attributes {
+            class ATLAS_ObjectSide {displayName="[TOC EQUIPMENT] Side (0 east / 1 west / 2 independent / 3 civilian)";property="ATLAS_objectSide";control="Edit";typeName="NUMBER";defaultValue="1";expression="_this setVariable ['ATLAS_objectSide',_value,true]";condition="object";};
+            class ATLAS_EquipmentName {displayName="[TOC EQUIPMENT] Station / camera name";property="ATLAS_equipmentName";control="Edit";typeName="STRING";defaultValue="''";expression="_this setVariable ['ATLAS_equipmentName',_value,true]";condition="object";};
             class ATLAS_Commander {displayName="[COMMAND] Assign ATLAS commander";property="ATLAS_commander";control="Checkbox";typeName="BOOL";defaultValue="false";expression="if (_this isKindOf 'Man') then {_this setVariable ['ATLAS_commander',_value,true]}";condition="object";};
             class ATLAS_Console {displayName="[VEHICLE] Enable compatible vehicle console";property="ATLAS_consoleEnabled";control="Checkbox";typeName="BOOL";defaultValue="true";expression="_this setVariable ['ATLAS_consoleEnabled',_value,true]";condition="objectVehicle";};
             class ATLAS_ScreenSide {displayName="[TOC] Briefing screen side (0 east / 1 west / 2 independent / 3 civilian)";property="ATLAS_briefSideIndex";control="Edit";typeName="NUMBER";defaultValue="1";expression="_this setVariable ['ATLAS_briefSideIndex',_value,true]";condition="object";};

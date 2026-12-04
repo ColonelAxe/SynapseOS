@@ -1,5 +1,7 @@
-[h2]Eden silence and release hardening[/h2]
-Disabled SynapseOS mission runtime, notification banners and notification audio in Eden.
-Improved shared TOC map status and preview feedback, interaction handling and access cleanup.
-Tightened side checks for unit rosters and TOC camera rendering.
-33 dedicated backend tests passed. Editor silence and remaining client visual/multiplayer acceptance await owner testing.
+[h2]0.13.0 beta 1 — independent phone and TOC rebuild candidate[/h2]
+New tactical phone app drawer and navigation rail.
+Dedicated TOC Manager app, synced equipment setup, projection links and fixed IP-camera feeds.
+Six original prototype equipment models; no COMSPEC models, scripts or DLLs included.
+ATLAS IP Camera Kit with deploy/pack interactions; ACE remains optional.
+Settings layout presets operate independently of the parked Operations app.
+Build/model checks only for the new features; in-game visual, inventory and multiplayer acceptance pending. Not a public release or full COMSPEC feature-parity claim.

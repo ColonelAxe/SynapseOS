@@ -1,11 +1,11 @@
 class CfgPatches {
     class sics_core {
         name = "SynapseOS Modular Tactical Platform";
-        versionStr = "0.12.0-beta.3";
-        units[] = {"ATLAS_ModuleSettings","ATLAS_ModuleTOC","ATLAS_ModuleTOCSetup"};
-        weapons[] = {"ATLAS_Tablet","ATLAS_Phone","ATLAS_HelmetCam","ATLAS_MicroDAGR"};
+        versionStr = "0.13.0-beta.1";
+        units[] = {"ATLAS_ModuleSettings","ATLAS_ModuleTOC","ATLAS_ModuleTOCSetup","ATLAS_ModuleIPCamera","ATLAS_ModuleProjection","ATLAS_ModuleTOCRoom","ATLAS_TOCMonitor","ATLAS_TOCTripod","ATLAS_ProjectionScreen","ATLAS_TOCWorkstation","ATLAS_Projector","ATLAS_IPCamera"};
+        weapons[] = {"ATLAS_Tablet","ATLAS_Phone","ATLAS_HelmetCam","ATLAS_MicroDAGR","ATLAS_IPCameraKit"};
         requiredVersion = 2.18;
-        requiredAddons[] = {"cba_keybinding", "A3_UI_F", "A3_Modules_F", "A3_Weapons_F"};
+        requiredAddons[] = {"cba_keybinding", "cba_xeh", "A3_Structures_F", "A3_UI_F", "A3_Modules_F", "A3_Weapons_F"};
     };
 };
 class CfgFunctions {
@@ -40,8 +40,8 @@ class CfgFunctions {
             class notify {};
             class tracks {};
             class trackEntries {};
-            class isrSources {}; class isrRefresh {}; class moduleTOC {}; class tocScreens {}; class tocSelect {}; class tocActions {}; class tocUpdate {};
-            class moduleTOCSetup {}; class tocConsole {}; class tocMap {}; class tocMapServer {}; class mfdDraw {};
+            class isrSources {}; class registerIPCamera {}; class deployCamera {}; class initDeploy {}; class moduleIPCamera {}; class moduleProjection {}; class moduleTOCRoom {}; class initTOCObject {}; class isrRefresh {}; class moduleTOC {}; class tocScreens {}; class tocSelect {}; class tocActions {}; class tocUpdate {};
+            class moduleTOCSetup {}; class tocConsole {}; class tocManager {}; class tocMap {}; class tocMapServer {}; class mfdDraw {};
             class centre {};
             class inspect {};
             class channelIdentity {};
@@ -62,14 +62,14 @@ class CfgFunctions {
             class resumeSession {};
             class registerApp {};
             class launchApp {};
-            class osHome {};
+            class osHome {}; class phoneHome {}; class phoneShell {}; class phoneLaunch {};
             class selectDevice {};
             class initACE {};
             class keyAction {};
             class interfaceAction {};
             class mapZoom {};
             class interfacePosition {};
-            class settings {};
+            class settings {}; class settingsLayouts {};
             class profile {};
             class profileValidate {};
             class fitText {};
@@ -119,6 +119,14 @@ class CfgFunctions {
     };
 };
 class CfgWeapons {
+    class ItemCore;class InventoryItem_Base_F;
+    class ATLAS_IPCameraKit: ItemCore {
+        scope=2;scopeArsenal=2;displayName="ATLAS IP Camera Kit";author="Axion Interactive";
+        picture="\x\sics\addons\core\ui\camera_glyph_ca.paa";model="\x\sics\addons\core\models\atlas_ip_camera.p3d";
+        descriptionShort="Deploy a same-side fixed camera using ACE self-interaction or the scroll action. The deploying operator can pack it again.";
+        ACE_isTool=1;ace_arsenal_hide=0;ace_arsenal_uniqueBase="ATLAS_IPCameraKit";
+        class ItemInfo: InventoryItem_Base_F {mass=8;};
+    };
     class ItemGPS;
     class ATLAS_Tablet: ItemGPS {
         ace_arsenal_hide=0;
@@ -185,7 +193,7 @@ class CfgSounds {
 };
 class CfgRemoteExec {
     class Functions {
-        class SICS_fnc_server {allowedTargets = 2;}; class SICS_fnc_tocSelect {allowedTargets=2;jip=0;}; class SICS_fnc_tocMapServer {allowedTargets=2;jip=0;};
+        class SICS_fnc_server {allowedTargets = 2;}; class SICS_fnc_tocSelect {allowedTargets=2;jip=0;}; class SICS_fnc_tocMapServer {allowedTargets=2;jip=0;}; class SICS_fnc_deployCamera {allowedTargets=2;jip=0;};
         class SICS_fnc_receive {allowedTargets = 0;};
     };
 };
@@ -336,3 +344,12 @@ class SICS_Display {
 };
 
 #include "mission.hpp"
+
+class Extended_InitPost_EventHandlers {
+    class ATLAS_TOCMonitor {class SICS_AutoScreen {init="[_this select 0,'SCREEN'] spawn SICS_fnc_initTOCObject";};};
+    class ATLAS_TOCTripod {class SICS_AutoScreen {init="[_this select 0,'SCREEN'] spawn SICS_fnc_initTOCObject";};};
+    class ATLAS_ProjectionScreen {class SICS_AutoScreen {init="[_this select 0,'SCREEN'] spawn SICS_fnc_initTOCObject";};};
+    class ATLAS_TOCWorkstation {class SICS_AutoScreen {init="[_this select 0,'WORKSTATION'] spawn SICS_fnc_initTOCObject";};};
+    class ATLAS_Projector {class SICS_AutoScreen {init="[_this select 0,'WORKSTATION'] spawn SICS_fnc_initTOCObject";};};
+    class ATLAS_IPCamera {class SICS_AutoScreen {init="[_this select 0,'IP'] spawn SICS_fnc_initTOCObject";};};
+};

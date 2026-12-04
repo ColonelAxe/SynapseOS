@@ -1,6 +1,7 @@
 disableSerialization;
 params [["_start",false]];
 private _d=findDisplay 87000;if (isNull _d) exitWith {};
+if (SICS_deviceMode=="PHONE") exitWith {[] call SICS_fnc_phoneHome};
 [_d] call SICS_fnc_saveSession;
 SICS_osApp="HOME";SICS_osLastApp="HOME";
 [] call SICS_fnc_stopCamera;

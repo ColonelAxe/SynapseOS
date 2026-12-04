@@ -22,6 +22,7 @@ if (!hasInterface) exitWith {};
 if (isNil "SYNAPSE_apps") then {SYNAPSE_apps=createHashMap};
 ["ATLAS","ATLAS","\x\sics\addons\core\ui\atlas_glyph_ca.paa",{[] call SICS_fnc_resumeSession},{true},{private _n=0;{_n=_n+_x} forEach values (missionNamespace getVariable ["SICS_unread",createHashMap]);_n}] call SICS_fnc_registerApp;
 ["SETTINGS","Settings","\x\sics\addons\core\ui\settings_glyph_ca.paa",{[] call SICS_fnc_settings}] call SICS_fnc_registerApp;
+["TOC_MANAGER","TOC Manager","\x\sics\addons\core\ui\operations_glyph_ca.paa",{["BUILD"] call SICS_fnc_tocManager}] call SICS_fnc_registerApp;
 ["CAMERA","Camera","\x\sics\addons\core\ui\camera_glyph_ca.paa",{[] call SICS_fnc_camera}] call SICS_fnc_registerApp;
 ["NOTIFICATIONS","Notifications","\x\sics\addons\core\ui\notifications_glyph_ca.paa",{[] call SICS_fnc_notifications},{true},{count ((missionNamespace getVariable ["SICS_notificationHistory",[]]) select {!(_x param [5,false])})}] call SICS_fnc_registerApp;
 ATLAS_clientOperations=createHashMap;ATLAS_clientJournal=[];ATLAS_opsLayers=[true,true,true];
@@ -29,7 +30,7 @@ ATLAS_opsTab="PLANS";ATLAS_opsSelected="";ATLAS_opsDraftPoints=[];ATLAS_hiddenPl
 ATLAS_networkTracks=createHashMap;ATLAS_followRoute="";
 [{
     if (isNull player) exitWith {};
-    [] call SICS_fnc_navigation;
+    [] call SICS_fnc_navigation;[] call SICS_fnc_initDeploy;
     {
         private _name=_x getVariable ["ATLAS_briefName",""];private _d=findDisplay _name;
         if (!isNull _d && {player distance _x<100}) then {displayUpdate _d};

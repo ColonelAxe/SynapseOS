@@ -3,7 +3,7 @@ params [["_section","PROFILE"]];
 private _d=findDisplay 87000;if (isNull _d) exitWith {};
 if (_section=="MY LAYOUTS") then {_section="WORKSPACES"};
 if (_section=="MY PROFILE") then {_section="PROFILE"};
-if (_section=="WORKSPACES") exitWith {ATLAS_opsTab="PRESETS";["OPERATIONS"] call SICS_fnc_launchApp};
+
 {if (ctrlIDC _x>=2000 && {ctrlIDC _x<2200}) then {ctrlDelete _x}} forEach allControls _d;
 {
     _x params ["_label","_value"];
@@ -11,6 +11,7 @@ if (_section=="WORKSPACES") exitWith {ATLAS_opsTab="PRESETS";["OPERATIONS"] call
     _b setVariable ["ATLAS_settingsSection",_value];_b ctrlSetBackgroundColor (if (_value==_section) then {[0.02,0.36,0.52,1]} else {[0.06,0.12,0.17,1]});
     _b ctrlAddEventHandler ["ButtonClick",{[(_this select 0) getVariable "ATLAS_settingsSection"] call SICS_fnc_settings}];
 } forEach [["MY PROFILE","PROFILE"],["PREFERENCES","PREFERENCES"],["MY LAYOUTS","WORKSPACES"]];
+if (_section=="WORKSPACES") exitWith {[] call SICS_fnc_settingsLayouts};
 if (_section=="PREFERENCES") exitWith {
     ["SICS_Header",2100,[0.07,0.19,0.86,0.055],"FIELD USER / DISPLAY & NOTIFICATIONS"] call SICS_fnc_control;
     {

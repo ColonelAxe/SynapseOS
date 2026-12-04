@@ -15,4 +15,7 @@ if (["helmet",true] call SICS_fnc_policy) then {
         };
     } forEach allUnits;
 };
+if (["ipCamera",true] call SICS_fnc_policy) then {
+    {private _settings=_x getVariable ["ATLAS_ipCamera",[]];if (!isNull _x && {alive _x} && {count _settings==4} && {_settings select 0==side group player}) then {_sources pushBack [_x,"IP",format ["IP / %1",_settings select 1]]}} forEach (missionNamespace getVariable ["ATLAS_ipCameras",[]]);
+};
 _sources

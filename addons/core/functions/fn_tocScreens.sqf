@@ -47,7 +47,7 @@ ATLAS_tocCameras=_cameras select {
                 ATLAS_tocCameraSequence=(missionNamespace getVariable ["ATLAS_tocCameraSequence",0])+1;
                 private _target="ATLAS_TOC_"+str ATLAS_tocCameraSequence;
                 private _camera="camera" camCreate (getPosATL _source);
-                _camera cameraEffect ["Internal","Back",_target];_camera camSetFov 0.72;_camera camCommit 0;
+                _camera cameraEffect ["Internal","Back",_target];_camera camSetFov (if (_kind=="IP") then {(_source getVariable ["ATLAS_ipCamera",[sideUnknown,"",0.72]]) select 2} else {0.72});_camera camCommit 0;
                 _screen setObjectTexture [_selection,format ["#(argb,512,512,1)r2t(%1,1)",_target]];
                 _screen setVariable ["ATLAS_tocCamera",_camera];_screen setVariable ["ATLAS_tocInvalid",false];
                 ATLAS_tocCameras pushBack [_screen,_camera,+_feed,_target];

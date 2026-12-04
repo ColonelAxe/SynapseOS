@@ -18,3 +18,6 @@ private _root=["ATLAS_Devices","SynapseOS devices",_icon,{}, {
     },{},_mode] call ace_interact_menu_fnc_createAction;
     ["CAManBase",1,["ACE_SelfActions","ATLAS_Devices"],_action,true] call ace_interact_menu_fnc_addActionToClass;
 } forEach [["PHONE","Use ATLAS Phone"],["TABLET","Use ATLAS Tablet"],["PORTABLE","Use portable GPS"],["VEHICLE","Use mounted console"],["AVIATION","Use aircraft TAD"]];
+
+private _deploy=["ATLAS_DeployCamera","Deploy ATLAS IP camera","\x\sics\addons\core\ui\camera_glyph_ca.paa",{params ["_target","_player"];[_player,"DEPLOY"] remoteExecCall ["SICS_fnc_deployCamera",2]},{params ["_target","_player"];"ATLAS_IPCameraKit" in items _player && {alive _player} && {vehicle _player==_player} && {["ipCamera",true] call SICS_fnc_policy} && {[_player,_target,[]] call ace_common_fnc_canInteractWith}}] call ace_interact_menu_fnc_createAction;
+["CAManBase",1,["ACE_SelfActions"],_deploy,true] call ace_interact_menu_fnc_addActionToClass;

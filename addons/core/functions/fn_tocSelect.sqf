@@ -11,10 +11,11 @@ if (isNull _control || {!alive _control} || {_unit distance _control>5}) exitWit
 private _settings=_screen getVariable ["ATLAS_tocFeed",[]];
 if (count _settings<4 || {side group _unit!=(_settings select 2)}) exitWith {};
 private _modes = if (_managed) then {["MAP","STANDBY","ISR"]} else {["OFF"]};
-if !(_kind in (_modes + ["HELMET","UAV"])) exitWith {};
+if !(_kind in (_modes + ["HELMET","UAV","IP"])) exitWith {};
 if !(_kind in _modes) then {
     if (isNull _source || {!alive _source}) exitWith {_kind="INVALID"};
     if (_kind=="HELMET" && {!(["helmet",true] call SICS_fnc_policy) || {!(_source isKindOf "Man")} || {side group _source!=side group _unit} || {!("ATLAS_HelmetCam" in (items _source+assignedItems _source))}}) then {_kind="INVALID"};
+    if (_kind=="IP" && {!(["ipCamera",true] call SICS_fnc_policy) || {!(_source in (missionNamespace getVariable ["ATLAS_ipCameras",[]]))} || {(_source getVariable ["ATLAS_ipCamera",[sideUnknown]]) select 0!=side group _unit}}) then {_kind="INVALID"};
     if (_kind=="UAV" && {!(["drone",true] call SICS_fnc_policy) || {getNumber (configOf _source >> "isUav")!=1} || {side _source!=side group _unit}}) then {_kind="INVALID"};
 };
 if (_kind=="INVALID") exitWith {};

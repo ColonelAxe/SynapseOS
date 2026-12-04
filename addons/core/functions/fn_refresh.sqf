@@ -1,6 +1,6 @@
 disableSerialization;
 private _d = findDisplay 87000;
-if (isNull _d) exitWith {};
+if (isNull _d) exitWith {}; if (SICS_deviceMode=="PHONE") then {(_d displayCtrl 1002) ctrlSetText ([dayTime,"HH:MM"] call BIS_fnc_timeToString);(_d displayCtrl 1803) ctrlSetText groupId group player};
 if (side group player != SICS_openSide) exitWith {[] call SICS_fnc_resetClient;SICS_markerSide=side group player};
 if !([player,SICS_terminal] call SICS_fnc_access) exitWith {closeDialog 0; hint "ATLAS access lost."};
 if (!isNull (missionNamespace getVariable ["SICS_deviceVehicle",objNull]) && {vehicle player!=SICS_deviceVehicle}) exitWith {closeDialog 0};
@@ -8,9 +8,18 @@ if !((missionNamespace getVariable ["SICS_deviceMode","TABLET"]) in ([player,SIC
 (_d displayCtrl 3) ctrlSetText format ["%1  |  %2",[player] call SICS_fnc_radio,[dayTime,"HH:MM"] call BIS_fnc_timeToString];
 if (missionNamespace getVariable ["SICS_osApp","ATLAS"]=="HOME") exitWith {
     (_d displayCtrl 1002) ctrlSetText ([dayTime,"HH:MM"] call BIS_fnc_timeToString);
+    if (SICS_deviceMode=="PHONE") then {
+    { _x params ["_target","_id"];private _n=0;
+      if (_target in ["MESSAGES","C2","REPORTS"]) then {_n=(missionNamespace getVariable ["SICS_unread",createHashMap]) getOrDefault [_target,0]};
+      if (_target=="NOTIFICATIONS") then {_n=count ((missionNamespace getVariable ["SICS_notificationHistory",[]]) select {!(_x param [5,false])})};
+      if (_target in SYNAPSE_apps && {!(_target in ["MESSAGES","C2","REPORTS","NOTIFICATIONS"])}) then {_n=[] call ((SYNAPSE_apps get _target) select 5)};
+      (_d displayCtrl _id) ctrlSetText (["",str _n] select (_n>0));
+    } forEach (missionNamespace getVariable ["ATLAS_phoneBadges",[]]);
+};
     (_d displayCtrl 1004) ctrlSetText format ["%1/%2/%3",date select 2,date select 1,date select 0];
     {private _app=SYNAPSE_apps getOrDefault [_x select 0,[]];if (_app isNotEqualTo []) then {private _badge=[] call (_app select 5);(_d displayCtrl (_x select 1)) ctrlSetText (if (_badge>0) then {str _badge} else {""})}} forEach (missionNamespace getVariable ["SICS_osAppWidgets",[]]);
 };
+if (SICS_osApp=="TOC_MANAGER") exitWith {["UPDATE"] call SICS_fnc_tocManager};
 if (SICS_osApp=="OPERATIONS") exitWith {[false] call SICS_fnc_operationsSelect};
 if (SICS_osApp=="CAMERA" && {!( ["camera",true] call SICS_fnc_policy )}) exitWith {[] call SICS_fnc_osHome};
 if (SICS_osApp!="ATLAS") exitWith {};

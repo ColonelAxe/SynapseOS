@@ -1,0 +1,5 @@
+Original SynapseOS TOC prototype geometry, authored in tools/create-toc-models.ps1.
+No COMSPEC geometry, textures, scripts or DLLs are included.
+These model sources follow the project's GPL-2.0 license. The generator is the editable source.
+All face textures are engine procedural colours; there are no third-party texture files.
+Format parsing validation is performed with HEMTT; collision, lighting, UV presentation and appearance still require in-game acceptance.

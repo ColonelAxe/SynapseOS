@@ -1,9 +1,9 @@
-param([string]$Version = '0.12.0-beta.3',[string]$BuildRoot = '',[string]$SourceCommit = '')
+param([string]$Version = '0.13.0-beta.1',[string]$BuildRoot = '',[string]$SourceCommit = '')
 $ErrorActionPreference = 'Stop'
 
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $config = Get-Content -LiteralPath (Join-Path $root 'addons/core/config.cpp') -Raw
-if ($Version -notmatch '^\d+\.\d+\.\d+-beta\.\d+$') { throw 'Use a version like 0.12.0-beta.3.' }
+if ($Version -notmatch '^\d+\.\d+\.\d+-beta\.\d+$') { throw 'Use a version like 0.13.0-beta.1.' }
 if ($config -notmatch ('versionStr\s*=\s*"' + [regex]::Escape($Version) + '"')) { throw 'Requested version does not match the addon config.' }
 
 if ($BuildRoot -eq '') {$BuildRoot = Join-Path $root '.hemttout/build'}
@@ -53,6 +53,9 @@ This package is compiled and signed for Workshop owner testing. In-game and mult
 Install for isolated testing: copy @SynapseOS to the Arma 3 directory and enable it with CBA_A3 only. The included atlas_media_x64.dll is a Windows x64 extension for Camera; normal game and server extension policy applies.
 "@
 Set-Content -LiteralPath (Join-Path $modRoot 'README.txt') -Value $readme -Encoding utf8
+Set-Content -LiteralPath (Join-Path $modRoot 'README.md') -Value $readme -Encoding utf8
+Copy-Item -Force -LiteralPath (Join-Path $root 'docs/REBUILD-PARITY.md') -Destination $modRoot
+Copy-Item -Force -LiteralPath (Join-Path $root 'docs/workshop/CHANGELOG.bbcode.txt') -Destination (Join-Path $modRoot 'CHANGELOG.txt')
 
 $gitCommit = if ($SourceCommit -ne '') {$SourceCommit} else {(& git -C $root rev-parse --short HEAD).Trim()}
 $release = [ordered]@{

@@ -8,7 +8,7 @@ private _audit={
     if (isNull _display) exitWith {diag_log format ["ATLAS_UI_AUDIT %1/text-%2: FAIL missing display",_name,_textScale]};
     private _controls=(allControls _display) select {
         private _id=ctrlIDC _x;
-        ctrlShown _x && {isNull ctrlParentControlsGroup _x} && {_id>=0} &&
+        ctrlShown _x && {!(_x getVariable ["ATLAS_uiDecoration",false])} && {isNull ctrlParentControlsGroup _x} && {_id>=0} &&
         {!(_id in [70,71,72,73,74,75,76,77,78,79,90,91,92,93,94,100,300,399,400,600,701,799,800,1510,1511,1512,1513,1514,1520,1521,1522,1600])} &&
         {!(_id>=1200 && {_id<1300})} && {!(_id>=1400 && {_id<1500})} &&
         {!(_id in [2800,2899])} && {!_form || {_id>=300}}
@@ -19,7 +19,7 @@ private _audit={
         private _a=_x;private _ar=ctrlPosition _a;
         if ((_ar select 0)<(_v select 0)-pixelW || {(_ar select 1)<(_v select 1)-pixelH} || {(_ar select 0)+(_ar select 2)>(_v select 0)+(_v select 2)+pixelW} || {(_ar select 1)+(_ar select 3)>(_v select 1)+(_v select 3)+pixelH}) then {_outside pushBack ctrlIDC _a};
         {
-            if (ctrlIDC _a<ctrlIDC _x) then {
+            if (ctrlIDC _a<ctrlIDC _x && {_a getVariable ["ATLAS_visualParent",-999]!=ctrlIDC _x} && {_x getVariable ["ATLAS_visualParent",-999]!=ctrlIDC _a}) then {
                 private _br=ctrlPosition _x;
                 private _iw=(((_ar select 0)+(_ar select 2)) min ((_br select 0)+(_br select 2)))-((_ar select 0) max (_br select 0));
                 private _ih=(((_ar select 1)+(_ar select 3)) min ((_br select 1)+(_br select 3)))-((_ar select 1) max (_br select 1));
